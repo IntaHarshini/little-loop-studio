@@ -3,7 +3,7 @@ services:
     name: little-loop-studio
     runtime: node
     plan: free
-    buildCommand: ""
+    buildCommand: npm install
     startCommand: node server.js
     healthCheckPath: /api/health
     envVars:
