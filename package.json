@@ -1,0 +1,14 @@
+{
+  "name": "little-loop-studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Little Loop Studio — Handmade Crochet Storefront & Owner Studio",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

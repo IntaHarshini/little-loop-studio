@@ -1,0 +1,990 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Little Loop Studio — Crocheted with Love</title>
+    <meta
+      name="description"
+      content="Handmade crochet blooms, plushies, keychains, pouches, and wearables crafted with love by Little Loop Studio (@littleloopstudio28)."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" type="image/jpeg" href="/images/logo.jpg" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div id="app">
+      <!-- Top Ribbon -->
+      <div class="announcement-bar" id="announcementBar">
+        <span id="shippingBannerText">Pan-India shipping available • Handmade to order</span>
+        <span class="dot-sep" aria-hidden="true">•</span>
+        <a
+          id="topInstaLink"
+          href="https://www.instagram.com/littleloopstudio28/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Custom orders via @littleloopstudio28
+        </a>
+      </div>
+
+      <!-- Sticky Header -->
+      <header class="site-header">
+        <div class="container header-inner">
+          <a href="#top" class="brand-lockup" id="brandHomeLink">
+            <img src="/images/logo.jpg" alt="Little Loop Studio logo" class="header-logo" />
+            <div class="brand-text">
+              <span class="brand-name" id="headerStudioName">Little Loop Studio</span>
+              <span class="brand-sub" id="headerTagline">Crocheted with Love</span>
+            </div>
+          </a>
+
+          <nav class="desktop-nav" aria-label="Primary navigation">
+            <a href="#shop" class="nav-link" data-nav="store">Shop</a>
+            <a href="#custom" class="nav-link" data-nav="store">Custom Orders</a>
+            <a href="#complaints" class="nav-link" data-nav="store">Complaints &amp; Care</a>
+            <a href="/phone-preview" class="nav-link">Phone View</a>
+            <button type="button" class="nav-link nav-btn" id="openOwnerNavBtn">
+              Owner Studio
+            </button>
+          </nav>
+
+          <div class="header-actions">
+            <button type="button" class="bag-btn" id="openBagBtn" aria-label="Open order bag">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <path d="M16 10a4 4 0 0 1-8 0"></path>
+              </svg>
+              <span class="bag-label">Bag</span>
+              <span class="bag-count" id="bagCount">0</span>
+            </button>
+
+            <button
+              type="button"
+              class="menu-toggle"
+              id="mobileMenuToggle"
+              aria-label="Toggle menu"
+              aria-expanded="false"
+            >
+              <span></span>
+              <span></span>
+              <span></span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Mobile Drawer Nav -->
+        <div class="mobile-nav" id="mobileNav" hidden>
+          <a href="#shop" class="mobile-nav-link" data-mobile-nav="store">Shop Creations</a>
+          <a href="#custom" class="mobile-nav-link" data-mobile-nav="store">Custom Orders (Instagram)</a>
+          <a href="#complaints" class="mobile-nav-link" data-mobile-nav="store">Complaints &amp; Care</a>
+          <button type="button" class="mobile-nav-link mobile-owner-btn" id="openOwnerMobileBtn">
+            Owner Studio (Upload &amp; Orders)
+          </button>
+        </div>
+      </header>
+
+      <main>
+        <!-- STOREFRONT VIEW -->
+        <div id="storefrontView">
+        <!-- Hero -->
+        <section class="hero-section" id="top">
+          <div class="container hero-grid">
+            <div class="hero-copy">
+              <span class="pill-badge">Handmade Crochet • @littleloopstudio28</span>
+              <h1 class="hero-title">
+                Soft Loops, Warm Stitches, <em>Crocheted with Love</em>
+              </h1>
+              <p class="hero-subtitle" id="heroBio">
+                Handmade crochet bouquets, cute amigurumi plushies, keychains, pouches, and custom
+                wearables crafted stitch by stitch in lavender, sunshine, and cozy yarns.
+              </p>
+
+              <div class="hero-cta-row">
+                <a href="#shop" class="btn btn-primary">Explore Creations</a>
+                <a
+                  href="https://www.instagram.com/littleloopstudio28/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-outline-insta"
+                  id="heroInstaBtn"
+                >
+                  Custom Order on Instagram
+                </a>
+              </div>
+
+              <div class="hero-highlights">
+                <div class="highlight-chip">
+                  <strong>INR (₹)</strong>
+                  <span>Transparent pricing</span>
+                </div>
+                <div class="highlight-chip">
+                  <strong>Made Slowly</strong>
+                  <span>Handcrafted to order</span>
+                </div>
+                <div class="highlight-chip">
+                  <strong>Custom DMs</strong>
+                  <span>@littleloopstudio28</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="hero-visual">
+              <div class="logo-showcase-card">
+                <div class="logo-halo">
+                  <img
+                    src="/images/logo.jpg"
+                    alt="Little Loop Studio Official Emblem"
+                    class="hero-logo-img"
+                  />
+                </div>
+                <div class="mini-gallery-strip">
+                  <img src="/images/products/sunflower-bouquet.jpg" alt="Crochet sunflower bouquet" />
+                  <img src="/images/products/duckling-plushie.jpg" alt="Crochet duckling plushie" />
+                  <img src="/images/products/turtle-charm.jpg" alt="Crochet turtle charm" />
+                  <img src="/images/products/daisy-keychain.jpg" alt="Crochet daisy keychain" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Shop Section -->
+        <section class="shop-section" id="shop">
+          <div class="container">
+            <div class="section-header">
+              <div>
+                <span class="section-kicker">Handmade Collection</span>
+                <h2 class="section-title">Shop Crochet Creations</h2>
+              </div>
+              <p class="section-note">
+                Prices are in INR (₹) and updated directly by the studio owner. Tap any creation for details or order right away.
+              </p>
+            </div>
+
+            <!-- Search & Categories -->
+            <div class="catalog-controls">
+              <div class="search-box">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input
+                  type="search"
+                  id="searchInput"
+                  placeholder="Search sunflowers, plushies, keychains, sweaters..."
+                  aria-label="Search crochet items"
+                />
+              </div>
+              <div class="category-pills" id="categoryPills" role="tablist" aria-label="Product categories"></div>
+            </div>
+
+            <!-- Products Grid -->
+            <div class="products-grid" id="productsGrid"></div>
+            <div class="empty-state" id="emptyCatalogState" hidden>
+              <p>No crochet pieces match that search yet.</p>
+              <button type="button" class="btn btn-secondary" id="resetFiltersBtn">Show all items</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Custom Orders -> Instagram -->
+        <section class="custom-section" id="custom">
+          <div class="container">
+            <div class="custom-card">
+              <div class="custom-content">
+                <span class="pill-badge">Bespoke Crochet</span>
+                <h2 class="section-title">Want Something Custom Made?</h2>
+                <p>
+                  Dreaming of a different yarn color, a custom flower bouquet, a personalized plushie, or
+                  made-to-measure wearable sizing? All custom orders are discussed directly on our Instagram so we
+                  can share yarn shades and exact pricing with you.
+                </p>
+                <div class="custom-steps">
+                  <div class="custom-step">
+                    <span class="step-num">1</span>
+                    <div>
+                      <strong>Share Your Idea</strong>
+                      <span>Send a reference pic or color palette</span>
+                    </div>
+                  </div>
+                  <div class="custom-step">
+                    <span class="step-num">2</span>
+                    <div>
+                      <strong>DM @littleloopstudio28</strong>
+                      <span>Chat directly with the maker on Instagram</span>
+                    </div>
+                  </div>
+                  <div class="custom-step">
+                    <span class="step-num">3</span>
+                    <div>
+                      <strong>Crocheted for You</strong>
+                      <span>Confirm INR quote &amp; handmade timeline</span>
+                    </div>
+                  </div>
+                </div>
+                <a
+                  href="https://www.instagram.com/littleloopstudio28/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-insta-primary"
+                  id="customInstaCta"
+                >
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                  </svg>
+                  Message @littleloopstudio28 on Instagram
+                </a>
+              </div>
+              <div class="custom-collage">
+                <img src="/images/products/spider-sweater.jpg" alt="Custom crochet spider sweater" class="collage-tall" />
+                <img src="/images/products/sunflower-airpods-pouch.jpg" alt="Custom crochet sunflower pouch" />
+                <img src="/images/products/single-sunflower.jpg" alt="Single crochet sunflower stem" />
+              </div>
+            </div>
+
+            <form class="lavender-form-card custom-inquiry-card" id="customInquiryForm">
+              <div class="custom-form-head">
+                <div>
+                  <h3>Or Send a Custom Order Inquiry Here</h3>
+                  <p>Prefer not to DM right away? Submit your custom idea and the owner gets an instant email notification.</p>
+                </div>
+              </div>
+              <div class="form-row">
+                <label class="field">
+                  <span>Your Name *</span>
+                  <input type="text" name="customerName" required placeholder="e.g. Riya Patel" />
+                </label>
+                <label class="field">
+                  <span>Phone / WhatsApp / Insta ID *</span>
+                  <input type="text" name="contact" required placeholder="e.g. +91 98... or @handle" />
+                </label>
+              </div>
+              <div class="form-row">
+                <label class="field">
+                  <span>What would you like made?</span>
+                  <input type="text" name="itemType" placeholder="e.g. Lavender Rose Bouquet, Sweater, Plushie" />
+                </label>
+                <label class="field">
+                  <span>Preferred Colors / Size</span>
+                  <input type="text" name="colors" placeholder="e.g. Lavender & cream, Medium" />
+                </label>
+              </div>
+              <label class="field">
+                <span>Customization Details *</span>
+                <textarea name="details" rows="3" required placeholder="Describe your design, reference ideas, quantity, or target date..."></textarea>
+              </label>
+              <button type="submit" class="btn btn-primary" id="customSubmitBtn">
+                Send Custom Inquiry
+              </button>
+              <div class="form-feedback" id="customFeedback" hidden></div>
+            </form>
+          </div>
+        </section>
+
+        <!-- Complaints & Customer Care -->
+        <section class="complaints-section" id="complaints">
+          <div class="container complaints-grid">
+            <div class="complaints-info">
+              <span class="section-kicker">Customer Care</span>
+              <h2 class="section-title">Complaints &amp; Order Support</h2>
+              <p>
+                Every stitch is checked with love, but if something arrives damaged, delayed, or not quite what you
+                ordered, please let the owner know right away so we can make it right.
+              </p>
+              <div class="care-promises">
+                <div class="care-item">
+                  <strong>Cancellation Policy</strong>
+                  <span id="policyCancellationText">Orders can be cancelled before crafting or dispatch begins. Once shipped, cancellations are not available.</span>
+                </div>
+                <div class="care-item">
+                  <strong>Refund Policy</strong>
+                  <span id="policyRefundText">Prepaid UPI orders cancelled before crafting, or items found unavailable or damaged, are refunded via UPI within 3–5 business days.</span>
+                </div>
+              </div>
+
+              <form class="lavender-form-card" id="orderLookupForm" style="margin-top:18px;">
+                <h3>Track, Cancel or Request Refund</h3>
+                <div class="form-row">
+                  <label class="field">
+                    <span>Order ID *</span>
+                    <input type="text" name="orderId" id="lookupOrderId" required placeholder="e.g. LLS-1001" />
+                  </label>
+                  <label class="field">
+                    <span>Phone Number *</span>
+                    <input type="tel" name="phone" id="lookupPhone" required placeholder="Phone used on order" />
+                  </label>
+                </div>
+                <button type="submit" class="btn btn-secondary btn-full" id="lookupOrderBtn">
+                  Check Order / Cancel / Refund Status
+                </button>
+                <div class="form-feedback" id="lookupFeedback" hidden></div>
+                <div id="orderLookupResult" class="lookup-result-box" hidden></div>
+              </form>
+            </div>
+
+            <form class="lavender-form-card" id="complaintForm">
+              <h3>Submit a Complaint or Refund Request</h3>
+              <div class="form-row">
+                <label class="field">
+                  <span>Your Name *</span>
+                  <input type="text" name="customerName" required placeholder="e.g. Ananya Sharma" />
+                </label>
+                <label class="field">
+                  <span>Phone, Email, or Insta ID *</span>
+                  <input type="text" name="contact" required placeholder="e.g. +91 98... or @handle" />
+                </label>
+              </div>
+              <div class="form-row">
+                <label class="field">
+                  <span>Order ID (optional)</span>
+                  <input type="text" name="orderId" placeholder="e.g. LLS-1001" />
+                </label>
+                <label class="field">
+                  <span>Issue Type *</span>
+                  <select name="issueType" required>
+                    <option value="Order cancellation">Order cancellation</option>
+                    <option value="Refund request">Refund request</option>
+                    <option value="Item not available">Item not available</option>
+                    <option value="Damaged item">Damaged item</option>
+                    <option value="Wrong item or color">Wrong item or color</option>
+                    <option value="Delivery delay">Delivery delay</option>
+                    <option value="Quality concern">Quality concern</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </label>
+              </div>
+              <label class="field">
+                <span>Tell us what happened *</span>
+                <textarea
+                  name="message"
+                  rows="4"
+                  required
+                  placeholder="Describe the issue so we can resolve it quickly..."
+                ></textarea>
+              </label>
+              <button type="submit" class="btn btn-primary btn-full" id="complaintSubmitBtn">
+                Send to Owner
+              </button>
+              <div class="form-feedback" id="complaintFeedback" hidden></div>
+            </form>
+          </div>
+        </section>
+        </div>
+
+        <!-- OWNER STUDIO VIEW -->
+        <div id="ownerView" hidden>
+        <section class="owner-section">
+          <div class="container">
+            <div class="owner-topbar">
+              <button type="button" class="btn btn-secondary btn-sm" id="backToStoreBtn">
+                ← Back to Storefront
+              </button>
+              <div class="owner-badge-group">
+                <span class="pill-badge">Owner Workspace</span>
+                <button type="button" class="btn btn-ghost btn-sm" id="ownerLogoutBtn" hidden>
+                  Log out
+                </button>
+              </div>
+            </div>
+
+            <!-- Owner Login Gate -->
+            <div class="owner-login-card" id="ownerLoginCard">
+              <img src="/images/logo.jpg" alt="Little Loop Studio" class="login-logo" />
+              <h2>Owner Studio Sign In</h2>
+              <p>
+                Sign in to upload new crochet creations, update INR prices, view incoming orders, and resolve
+                customer complaints.
+              </p>
+              <form id="ownerLoginForm" class="login-form">
+                <label class="field">
+                  <span>Owner Passcode</span>
+                  <input
+                    type="password"
+                    id="ownerPinInput"
+                    required
+                    autocomplete="current-password"
+                    placeholder="Enter owner passcode"
+                  />
+                </label>
+                <button type="submit" class="btn btn-primary btn-full">Unlock Owner Studio</button>
+                <div class="form-feedback" id="ownerLoginFeedback" hidden></div>
+              </form>
+              <p class="login-hint">
+                Default initial passcode: <code>littleloop28</code> (you can change it in Studio Settings).
+              </p>
+            </div>
+
+            <!-- Owner Dashboard -->
+            <div id="ownerDashboard" hidden>
+              <div class="owner-header">
+                <div>
+                  <h1 class="section-title">Little Loop Owner Studio</h1>
+                  <p class="section-note">Manage your handmade catalog, INR prices, orders, and complaints.</p>
+                </div>
+              </div>
+
+              <!-- Stats Cards -->
+              <div class="stats-grid" id="ownerStatsGrid">
+                <div class="stat-card">
+                  <span class="stat-label">Creations Listed</span>
+                  <strong class="stat-value" id="statProducts">0</strong>
+                </div>
+                <div class="stat-card">
+                  <span class="stat-label">Active Orders</span>
+                  <strong class="stat-value" id="statActiveOrders">0</strong>
+                </div>
+                <div class="stat-card">
+                  <span class="stat-label">Open Complaints</span>
+                  <strong class="stat-value" id="statOpenComplaints">0</strong>
+                </div>
+                <div class="stat-card">
+                  <span class="stat-label">Total Orders Value</span>
+                  <strong class="stat-value" id="statRevenue">₹0</strong>
+                </div>
+              </div>
+
+              <!-- Owner Navigation Tabs -->
+              <div class="owner-tabs" role="tablist">
+                <button type="button" class="owner-tab active" data-owner-tab="upload">
+                  + Upload Work
+                </button>
+                <button type="button" class="owner-tab" data-owner-tab="catalog">
+                  Catalog &amp; Prices
+                </button>
+                <button type="button" class="owner-tab" data-owner-tab="orders">
+                  Orders <span class="tab-pill" id="ordersTabBadge">0</span>
+                </button>
+                <button type="button" class="owner-tab" data-owner-tab="customizations">
+                  Customizations <span class="tab-pill" id="customTabBadge">0</span>
+                </button>
+                <button type="button" class="owner-tab" data-owner-tab="complaints">
+                  Complaints <span class="tab-pill" id="complaintsTabBadge">0</span>
+                </button>
+                <button type="button" class="owner-tab" data-owner-tab="settings">
+                  Settings &amp; Email
+                </button>
+                <button type="button" class="owner-tab" data-owner-tab="guide">
+                  How to Edit
+                </button>
+              </div>
+
+              <!-- Panel 1: Upload Work -->
+              <div class="owner-panel" id="panel-upload">
+                <form class="lavender-form-card owner-upload-form" id="uploadProductForm">
+                  <h3>Upload New Crochet Creation</h3>
+                  <div class="upload-grid">
+                    <div class="upload-media-col">
+                      <div class="upload-dropzone" id="uploadDropzone">
+                        <input
+                          type="file"
+                          id="productImageInput"
+                          name="images"
+                          accept="image/jpeg,image/png,image/webp,image/gif"
+                          multiple
+                          required
+                        />
+                        <div class="dropzone-placeholder" id="uploadPreviewPlaceholder">
+                          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                            <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+                            <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                            <polyline points="21 15 16 10 5 21"></polyline>
+                          </svg>
+                          <strong>Tap to choose 1 or more photos</strong>
+                          <span>Select multiple angles (up to 10 photos, 8 MB each)</span>
+                        </div>
+                        <img id="uploadPreviewImg" alt="Cover preview" hidden />
+                      </div>
+                      <div class="upload-preview-strip" id="uploadPreviewStrip" hidden></div>
+                    </div>
+
+                    <div class="upload-fields">
+                      <label class="field">
+                        <span>Creation Name *</span>
+                        <input type="text" name="title" required placeholder="e.g. Lavender Tulip Bouquet" />
+                      </label>
+                      <div class="form-row">
+                        <label class="field">
+                          <span>Price (INR ₹) *</span>
+                          <input type="number" name="price" min="0" step="1" required placeholder="e.g. 499" />
+                        </label>
+                        <label class="field">
+                          <span>Category *</span>
+                          <input
+                            type="text"
+                            name="category"
+                            list="categorySuggestions"
+                            required
+                            placeholder="e.g. Plushies"
+                          />
+                          <datalist id="categorySuggestions">
+                            <option value="Crochet Blooms"></option>
+                            <option value="Plushies"></option>
+                            <option value="Keychains & Charms"></option>
+                            <option value="Pouches & Cases"></option>
+                            <option value="Wearables"></option>
+                            <option value="Bags & Totes"></option>
+                          </datalist>
+                        </label>
+                      </div>
+                      <div class="form-row">
+                        <label class="field">
+                          <span>Making Time</span>
+                          <input type="text" name="madeToOrderDays" value="3–5 days" placeholder="e.g. 3–5 days" />
+                        </label>
+                        <label class="field">
+                          <span>Availability</span>
+                          <select name="available">
+                            <option value="true">Available to Order</option>
+                            <option value="false">Not Available</option>
+                          </select>
+                        </label>
+                      </div>
+                      <label class="field">
+                        <span>Description</span>
+                        <textarea
+                          name="description"
+                          rows="3"
+                          placeholder="Mention yarn feel, dimensions, colors, or gift suitability..."
+                        ></textarea>
+                      </label>
+                      <button type="submit" class="btn btn-primary btn-full" id="uploadSubmitBtn">
+                        Publish to Storefront
+                      </button>
+                      <div class="form-feedback" id="uploadFeedback" hidden></div>
+                    </div>
+                  </div>
+                </form>
+              </div>
+
+              <!-- Panel 2: Catalog & Prices -->
+              <div class="owner-panel" id="panel-catalog" hidden>
+                <div class="owner-catalog-list" id="ownerCatalogList"></div>
+              </div>
+
+              <!-- Panel 3: Orders Inbox -->
+              <div class="owner-panel" id="panel-orders" hidden>
+                <div class="status-filter-row" id="orderStatusFilters"></div>
+                <div class="inbox-list" id="ownerOrdersList"></div>
+              </div>
+
+              <!-- Panel 4: Customizations Inbox -->
+              <div class="owner-panel" id="panel-customizations" hidden>
+                <div class="inbox-list" id="ownerCustomizationsList"></div>
+              </div>
+
+              <!-- Panel 5: Complaints Inbox -->
+              <div class="owner-panel" id="panel-complaints" hidden>
+                <div class="inbox-list" id="ownerComplaintsList"></div>
+              </div>
+
+              <!-- Panel 6: Studio Settings, UPI & Email Alerts -->
+              <div class="owner-panel" id="panel-settings" hidden>
+                <form class="lavender-form-card" id="ownerSettingsForm">
+                  <h3>Studio Details, UPI Payment &amp; Email Alerts</h3>
+                  <div class="form-row">
+                    <label class="field">
+                      <span>Studio Name</span>
+                      <input type="text" name="studioName" id="settingStudioName" required />
+                    </label>
+                    <label class="field">
+                      <span>Instagram Handle (without @)</span>
+                      <input type="text" name="instagramHandle" id="settingInsta" required />
+                    </label>
+                  </div>
+                  <div class="form-row">
+                    <label class="field">
+                      <span>UPI ID (for customer payments) *</span>
+                      <input type="text" name="upiId" id="settingUpiId" required placeholder="e.g. yourname@okicici" />
+                    </label>
+                    <label class="field">
+                      <span>UPI Payee / Account Name</span>
+                      <input type="text" name="upiPayeeName" id="settingUpiPayeeName" placeholder="Little Loop Studio" />
+                    </label>
+                  </div>
+                  <div class="form-row">
+                    <label class="field">
+                      <span>Owner Notification Email (receives orders, customizations &amp; complaints)</span>
+                      <input type="email" name="ownerEmail" id="settingOwnerEmail" required placeholder="thelittleloopstudio28@gmail.com" />
+                    </label>
+                    <label class="field">
+                      <span>Gmail Sender Address (SMTP User)</span>
+                      <input type="email" name="smtpUser" id="settingSmtpUser" placeholder="thelittleloopstudio28@gmail.com" />
+                    </label>
+                  </div>
+                  <label class="field">
+                    <span>Gmail App Password (16-char password to send live emails — <span id="smtpStatusText">Not set</span>)</span>
+                    <input type="password" name="smtpPass" id="settingSmtpPass" placeholder="Leave blank to keep existing" autocomplete="new-password" />
+                  </label>
+                  <label class="field">
+                    <span>Tagline</span>
+                    <input type="text" name="tagline" id="settingTagline" required />
+                  </label>
+                  <label class="field">
+                    <span>Hero / Studio Bio</span>
+                    <textarea name="bio" id="settingBio" rows="2"></textarea>
+                  </label>
+                  <div class="form-row">
+                    <label class="field">
+                      <span>Shipping Charge (INR ₹)</span>
+                      <input type="number" name="shippingFee" id="settingShippingFee" min="0" step="1" placeholder="e.g. 60 (0 for Free)" />
+                    </label>
+                    <label class="field">
+                      <span>Free Shipping Above (INR ₹, 0 = none)</span>
+                      <input type="number" name="freeShippingAbove" id="settingFreeShippingAbove" min="0" step="1" placeholder="e.g. 999 (0 = none)" />
+                    </label>
+                  </div>
+                  <label class="field">
+                    <span>Shipping Banner Note</span>
+                    <input type="text" name="shippingNote" id="settingShippingNote" />
+                  </label>
+                  <label class="field">
+                    <span>Cancellation Policy</span>
+                    <textarea name="cancellationPolicy" id="settingCancellationPolicy" rows="2"></textarea>
+                  </label>
+                  <label class="field">
+                    <span>Refund Policy</span>
+                    <textarea name="refundPolicy" id="settingRefundPolicy" rows="2"></textarea>
+                  </label>
+                  <label class="field">
+                    <span>New Owner Passcode (leave blank to keep current)</span>
+                    <input type="password" name="newPin" id="settingNewPin" minlength="4" placeholder="At least 4 characters" />
+                  </label>
+                  <div style="display:flex;flex-wrap:wrap;gap:10px;">
+                    <button type="submit" class="btn btn-primary">Save Settings</button>
+                    <button type="button" class="btn btn-secondary" id="sendTestEmailBtn">Send Test Email</button>
+                  </div>
+                  <div class="form-feedback" id="settingsFeedback" hidden></div>
+                </form>
+
+                <div class="lavender-form-card" style="margin-top:18px;">
+                  <h3>Email Notification Log</h3>
+                  <p class="section-note" style="margin-bottom:12px;">
+                    Tracks alerts triggered to <strong id="logOwnerEmail">thelittleloopstudio28@gmail.com</strong> for new orders, custom order inquiries, and complaints.
+                  </p>
+                  <div class="inbox-list" id="ownerEmailLogsList"></div>
+                </div>
+              </div>
+
+              <!-- Panel 7: Owner Step-by-Step Guide -->
+              <div class="owner-panel" id="panel-guide" hidden>
+                <div class="lavender-form-card guide-card">
+                  <h3>Owner Guide: How to Edit &amp; Manage Your Shop</h3>
+                  <ol class="guide-steps">
+                    <li>
+                      <strong>Set Your Real UPI ID &amp; Gmail App Password:</strong>
+                      Open <em>Settings &amp; Email</em>. Replace the sample UPI ID with your real GPay / PhonePe / Paytm UPI ID. Your notification email is already linked to <code>thelittleloopstudio28@gmail.com</code>; to enable live Gmail delivery, create a 16-character Google App Password (Google Account → Security → 2-Step Verification → App passwords), paste it into <em>Gmail App Password</em>, save, and tap <em>Send Test Email</em>.
+                    </li>
+                    <li>
+                      <strong>Upload New Crochet Creations:</strong>
+                      Open <em>+ Upload Work</em>, tap the photo box to pick an image from your phone or computer, enter the item name, INR (₹) price, category, making time, and tap <em>Publish to Storefront</em>.
+                    </li>
+                    <li>
+                      <strong>Edit Exact Prices, Photos, or Mark Sold Out:</strong>
+                      Open <em>Catalog &amp; Prices</em>. To change a price quickly, type the new ₹ amount and tap <em>Save ₹</em>. To change the title, description, photo, or mark an item <em>Sold Out</em>, tap <em>Edit</em>.
+                    </li>
+                    <li>
+                      <strong>Receive Orders, Customizations &amp; Verify UPI Payments:</strong>
+                      Open <em>Orders</em> for shop orders (with UTR / Ref ID and payment verification) and <em>Customizations</em> for custom requests. You will also receive email alerts at <code>thelittleloopstudio28@gmail.com</code>.
+                    </li>
+                    <li>
+                      <strong>Handle Complaints:</strong>
+                      Open <em>Complaints</em> to read any customer issues, add a resolution note, and mark them <code>In Review</code> or <code>Resolved</code>.
+                    </li>
+                  </ol>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        </div>
+      </main>
+
+      <!-- Footer -->
+      <footer class="site-footer">
+        <div class="container footer-inner">
+          <div class="footer-brand">
+            <img src="/images/logo.jpg" alt="Little Loop Studio" class="footer-logo" />
+            <div>
+              <strong>Little Loop Studio</strong>
+              <p>Handmade with love &amp; little loops • Currency: INR (₹)</p>
+            </div>
+          </div>
+          <div class="footer-links">
+            <a href="#shop" data-nav="store">Shop</a>
+            <a href="/phone-preview">Phone View</a>
+            <a
+              href="https://www.instagram.com/littleloopstudio28/"
+              target="_blank"
+              rel="noopener noreferrer"
+              id="footerInstaLink"
+            >
+              Instagram (@littleloopstudio28)
+            </a>
+            <a href="#complaints" data-nav="store">Complaints</a>
+            <button type="button" class="link-btn" id="openOwnerFooterBtn">Owner Studio</button>
+          </div>
+        </div>
+      </footer>
+
+      <!-- Mobile Sticky Bag Bar -->
+      <div class="mobile-bag-bar" id="mobileBagBar" hidden>
+        <div>
+          <strong id="mobileBagCountText">1 item</strong>
+          <span id="mobileBagTotalText">₹0</span>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" id="mobileViewBagBtn">
+          View Bag &amp; Order
+        </button>
+      </div>
+    </div>
+
+    <!-- Product Detail Modal -->
+    <div class="modal-backdrop" id="productModal" hidden>
+      <div class="modal-card product-modal-card" role="dialog" aria-modal="true" aria-labelledby="pmTitle">
+        <button type="button" class="modal-close" id="closeProductModal" aria-label="Close">×</button>
+        <div class="product-modal-grid">
+          <div class="pm-media-col">
+            <div class="pm-image-wrap css-slider" id="pmSlider">
+              <div class="slider-track" id="pmSliderTrack"></div>
+              <button type="button" class="slider-arrow prev" id="pmSliderPrev" aria-label="Previous photo" hidden>‹</button>
+              <button type="button" class="slider-arrow next" id="pmSliderNext" aria-label="Next photo" hidden>›</button>
+              <div class="slider-dots" id="pmSliderDots" hidden></div>
+            </div>
+            <div class="pm-thumbs" id="pmThumbs" hidden></div>
+          </div>
+          <div class="pm-body">
+            <span class="pill-badge" id="pmCategory"></span>
+            <h2 id="pmTitle"></h2>
+            <div class="pm-price-row">
+              <strong class="pm-price" id="pmPrice"></strong>
+              <span class="pm-turnaround" id="pmTurnaround"></span>
+            </div>
+            <p class="pm-desc" id="pmDesc"></p>
+            <div class="pm-actions">
+              <button type="button" class="btn btn-primary" id="pmOrderNowBtn">Order Now</button>
+              <button type="button" class="btn btn-secondary" id="pmAddToBagBtn">Add to Bag</button>
+            </div>
+            <div class="pm-custom-hint">
+              Need a custom color or size?
+              <a
+                id="pmInstaLink"
+                href="https://www.instagram.com/littleloopstudio28/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                DM @littleloopstudio28 on Instagram →
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Order Bag & Checkout Drawer -->
+    <div class="drawer-backdrop" id="bagDrawer" hidden>
+      <aside class="drawer-panel" role="dialog" aria-modal="true" aria-label="Order bag">
+        <div class="drawer-header">
+          <div>
+            <h2>Your Crochet Bag</h2>
+            <p class="drawer-sub">Place your order directly with Little Loop Studio</p>
+          </div>
+          <button type="button" class="modal-close" id="closeBagDrawer" aria-label="Close bag">×</button>
+        </div>
+
+        <div class="drawer-body" id="bagDrawerBody">
+          <div id="bagItemsContainer"></div>
+
+          <form id="checkoutForm" class="checkout-form" hidden>
+            <div class="bag-summary-box bag-summary-breakdown">
+              <div class="summary-line">
+                <span>Items Subtotal</span>
+                <span id="bagSubtotalAmount">₹0</span>
+              </div>
+              <div class="summary-line">
+                <span>Shipping</span>
+                <span id="bagShippingAmount">Free</span>
+              </div>
+              <div class="summary-line summary-total">
+                <span>Order Total</span>
+                <strong id="bagTotalAmount">₹0</strong>
+              </div>
+            </div>
+
+            <h3>Delivery Details</h3>
+            <label class="field">
+              <span>Full Name *</span>
+              <input type="text" name="customerName" required placeholder="Your full name" />
+            </label>
+            <div class="form-row">
+              <label class="field">
+                <span>Phone / WhatsApp *</span>
+                <input type="tel" name="phone" required placeholder="+91 98765 43210" />
+              </label>
+              <label class="field">
+                <span>Instagram ID (optional)</span>
+                <input type="text" name="instagramHandle" placeholder="@yourhandle" />
+              </label>
+            </div>
+            <label class="field">
+              <span>Email (optional)</span>
+              <input type="email" name="email" placeholder="you@example.com" />
+            </label>
+            <label class="field">
+              <span>Delivery Address *</span>
+              <textarea name="address" rows="2" required placeholder="House/Flat no, Street, Landmark"></textarea>
+            </label>
+            <div class="form-row">
+              <label class="field">
+                <span>City</span>
+                <input type="text" name="city" placeholder="City" />
+              </label>
+              <label class="field">
+                <span>Pincode</span>
+                <input type="text" name="pincode" placeholder="e.g. 500001" />
+              </label>
+            </div>
+            <label class="field">
+              <span>Order Notes (optional)</span>
+              <textarea name="notes" rows="2" placeholder="Gift note or delivery preference (for custom designs, DM @littleloopstudio28)"></textarea>
+            </label>
+
+            <div class="upi-payment-box" id="upiPaymentBox">
+              <div class="upi-box-header">
+                <strong>Pay via UPI</strong>
+                <span class="pill-badge">Instant to Studio Scanner</span>
+              </div>
+              <p class="upi-hint">
+                Tap your UPI app below to pay <strong id="upiPayAmountLabel">₹0</strong> directly, or scan the QR code from any UPI app:
+              </p>
+              <div class="upi-app-grid" id="upiAppGrid">
+                <a class="upi-app-btn" data-upi-app="phonepe" data-app-label="PhonePe" href="/api/upi-redirect?app=phonepe&amount=0">
+                  PhonePe
+                </a>
+                <a class="upi-app-btn" data-upi-app="gpay" data-app-label="Google Pay" href="/api/upi-redirect?app=gpay&amount=0">
+                  Google Pay
+                </a>
+                <a class="upi-app-btn" data-upi-app="supermoney" data-app-label="super.money" href="/api/upi-redirect?app=supermoney&amount=0">
+                  super.money
+                </a>
+                <a class="upi-app-btn" data-upi-app="paytm" data-app-label="Paytm" href="/api/upi-redirect?app=paytm&amount=0">
+                  Paytm
+                </a>
+                <a class="upi-app-btn upi-app-wide" data-upi-app="other" data-app-label="Other UPI App" href="/api/upi-redirect?app=other&amount=0">
+                  Other UPI App (BHIM / Cred / Amazon Pay)
+                </a>
+              </div>
+              <div class="upi-qr-wrap">
+                <div id="checkoutUpiQr" class="upi-qr-box" aria-label="UPI Payment QR Code">
+                  <img id="checkoutUpiQrImg" src="" alt="Scan to pay via UPI" />
+                </div>
+                <span class="upi-scan-caption" id="upiSelectedAppNote">Scan with any UPI app or tap an option above</span>
+              </div>
+              <label class="field" style="margin-bottom:0;">
+                <span>UPI Transaction / UTR ID (after paying)</span>
+                <input type="text" name="upiRef" placeholder="e.g. 412345678901" />
+              </label>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full" id="placeOrderBtn">
+              Place Order
+            </button>
+            <div class="form-feedback" id="checkoutFeedback" hidden></div>
+          </form>
+
+          <div class="order-success-card" id="orderSuccessCard" hidden>
+            <div class="success-icon">✓</div>
+            <h3>Order Received!</h3>
+            <p>
+              Thank you! Your order <strong id="confirmedOrderId"></strong> (<strong id="confirmedOrderTotal"></strong>) has been sent to Little Loop Studio.
+            </p>
+            <div class="upi-receipt-pill">
+              <span id="receiptPaymentStatus"></span>
+            </div>
+            <p class="success-sub">
+              The owner will verify your UPI payment &amp; reach out on WhatsApp/Instagram to confirm dispatch.
+            </p>
+            <div class="success-actions">
+              <a
+                id="orderSuccessInstaLink"
+                href="https://www.instagram.com/littleloopstudio28/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-outline-insta btn-full"
+              >
+                Say Hi on @littleloopstudio28
+              </a>
+              <button type="button" class="btn btn-secondary btn-full" id="continueShoppingBtn">
+                Continue Shopping
+              </button>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Owner Edit Product Modal -->
+    <div class="modal-backdrop" id="editProductModal" hidden>
+      <div class="modal-card edit-modal-card" role="dialog" aria-modal="true" aria-label="Edit creation">
+        <button type="button" class="modal-close" id="closeEditProductModal" aria-label="Close">×</button>
+        <h2>Edit Creation</h2>
+        <form id="editProductForm" class="edit-product-form">
+          <input type="hidden" name="id" id="editProdId" />
+          <label class="field">
+            <span>Title *</span>
+            <input type="text" name="title" id="editProdTitle" required />
+          </label>
+          <div class="form-row">
+            <label class="field">
+              <span>Price (INR ₹) *</span>
+              <input type="number" name="price" id="editProdPrice" min="0" step="1" required />
+            </label>
+            <label class="field">
+              <span>Category *</span>
+              <input type="text" name="category" id="editProdCategory" list="categorySuggestions" required />
+            </label>
+          </div>
+          <div class="form-row">
+            <label class="field">
+              <span>Making Time</span>
+              <input type="text" name="madeToOrderDays" id="editProdDays" />
+            </label>
+            <label class="field">
+              <span>Availability</span>
+              <select name="available" id="editProdAvailable">
+                <option value="true">Available</option>
+                <option value="false">Not Available</option>
+              </select>
+            </label>
+          </div>
+          <label class="field">
+            <span>Description</span>
+            <textarea name="description" id="editProdDesc" rows="3"></textarea>
+          </label>
+          <div class="field">
+            <span>Current Photos (tap × to remove)</span>
+            <div class="edit-existing-images" id="editExistingImages"></div>
+          </div>
+          <label class="field">
+            <span>Add More Photos (optional, select 1 or more)</span>
+            <input type="file" name="images" id="editProdImage" multiple accept="image/jpeg,image/png,image/webp,image/gif" />
+          </label>
+          <button type="submit" class="btn btn-primary btn-full">Save Changes</button>
+          <div class="form-feedback" id="editProdFeedback" hidden></div>
+        </form>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" hidden></div>
+    <script src="/vendor/qrcode.min.js"></script>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

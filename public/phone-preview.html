@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Little Loop Studio — Mobile Phone View</title>
+    <link rel="icon" type="image/jpeg" href="/images/logo.jpg" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #f6f1fc;
+        --plum: #2b1e3d;
+        --lavender: #8b63bc;
+        --border: #dfd1f5;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+        background:
+          radial-gradient(circle at 15% 15%, #ece1f8, transparent 42%),
+          radial-gradient(circle at 85% 85%, #e4d5f7, transparent 40%),
+          var(--bg);
+        color: var(--plum);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 20px 16px 32px;
+        gap: 16px;
+      }
+      .toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        background: rgba(255, 255, 255, 0.92);
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        padding: 8px 14px;
+        box-shadow: 0 12px 28px -12px rgba(72, 46, 112, 0.18);
+      }
+      .toolbar-title {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-family: "Cormorant Garamond", serif;
+        font-size: 1.25rem;
+        font-weight: 700;
+        padding: 0 8px 0 4px;
+      }
+      .toolbar-title img {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        object-fit: cover;
+      }
+      .pill-btn {
+        border: 1px solid var(--border);
+        background: #fff;
+        color: var(--plum);
+        font-weight: 600;
+        font-size: 0.86rem;
+        padding: 8px 14px;
+        border-radius: 999px;
+        cursor: pointer;
+        text-decoration: none;
+      }
+      .pill-btn.active {
+        background: var(--lavender);
+        border-color: var(--lavender);
+        color: #fff;
+      }
+      .phone-bezel {
+        width: 414px;
+        max-width: 100%;
+        background: #1f172b;
+        border-radius: 46px;
+        padding: 14px 12px;
+        box-shadow:
+          0 28px 70px -18px rgba(43, 30, 61, 0.45),
+          0 0 0 2px #d8c6f2;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      .notch {
+        width: 112px;
+        height: 22px;
+        background: #1f172b;
+        border-radius: 999px;
+        margin-bottom: -10px;
+        z-index: 2;
+        position: relative;
+      }
+      iframe {
+        width: 390px;
+        max-width: 100%;
+        height: 780px;
+        border: none;
+        border-radius: 34px;
+        background: #fff;
+      }
+      .hint {
+        font-size: 0.84rem;
+        color: #5b4875;
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="toolbar">
+      <div class="toolbar-title">
+        <img src="/images/logo.jpg" alt="Little Loop Studio" />
+        <span>Phone View (390×780)</span>
+      </div>
+      <button type="button" class="pill-btn active" id="btnStore">Storefront</button>
+      <button type="button" class="pill-btn" id="btnOwner">Owner Studio</button>
+      <a href="/" class="pill-btn">Full Desktop View</a>
+    </div>
+
+    <div class="phone-bezel">
+      <div class="notch" aria-hidden="true"></div>
+      <iframe id="phoneFrame" src="/" title="Little Loop Studio Mobile View"></iframe>
+    </div>
+
+    <p class="hint">
+      Interactive mobile preview — tap items, add to bag, test UPI checkout, or open Owner Studio inside the phone frame.
+    </p>
+
+    <script>
+      const frame = document.getElementById("phoneFrame");
+      const btnStore = document.getElementById("btnStore");
+      const btnOwner = document.getElementById("btnOwner");
+
+      btnStore.addEventListener("click", () => {
+        frame.src = "/";
+        btnStore.classList.add("active");
+        btnOwner.classList.remove("active");
+      });
+
+      btnOwner.addEventListener("click", () => {
+        frame.src = "/owner";
+        btnOwner.classList.add("active");
+        btnStore.classList.remove("active");
+      });
+    </script>
+  </body>
+</html>
