@@ -354,6 +354,17 @@ async function handleApi(req, res, pathname, url) {
     return sendJson(res, 200, { ok: true });
   }
 
+  const buildUpiQuery = (upiId, payee, amount, includeAmount = true) => {
+    const cleanPa = String(upiId).trim();
+    const cleanPn = encodeURIComponent(String(payee || "Little Loop Studio").trim());
+    const parts = [`pa=${cleanPa}`, `pn=${cleanPn}`];
+    if (includeAmount && amount > 0) {
+      parts.push(`am=${amount.toFixed(2)}`);
+    }
+    parts.push("cu=INR", "tn=LittleLoopStudio");
+    return parts.join("&");
+  };
+
   if (method === "GET" && pathname === "/api/upi-qr") {
     if (!qrFactory) {
       throw new HttpError(500, "QR generator unavailable.");
@@ -366,17 +377,12 @@ async function handleApi(req, res, pathname, url) {
     const payee = (db.settings.upiPayeeName || db.settings.studioName || "Little Loop Studio").trim();
     const rawAmount = Number(url.searchParams.get("amount") || 0);
     const amount = Number.isFinite(rawAmount) && rawAmount > 0 ? Math.round(rawAmount) : 0;
-    const params = new URLSearchParams({
-      pa: upiId,
-      pn: payee,
-      am: String(amount),
-      cu: "INR",
-      tn: "Little Loop Studio Order",
-    });
+    const isStatic = url.searchParams.get("static") === "1";
+    const query = buildUpiQuery(upiId, payee, amount, !isStatic);
     const qr = qrFactory(0, "M");
-    qr.addData(`upi://pay?${params.toString()}`);
+    qr.addData(`upi://pay?${query}`);
     qr.make();
-    const svg = qr.createSvgTag({ scalable: true, margin: 1 });
+    const svg = qr.createSvgTag({ scalable: true, margin: 4 });
     res.writeHead(200, {
       "Content-Type": "image/svg+xml; charset=utf-8",
       "Content-Length": Buffer.byteLength(svg),
@@ -396,20 +402,14 @@ async function handleApi(req, res, pathname, url) {
     const rawAmount = Number(url.searchParams.get("amount") || 0);
     const amount = Number.isFinite(rawAmount) && rawAmount > 0 ? Math.round(rawAmount) : 0;
     const app = String(url.searchParams.get("app") || "other").toLowerCase();
-    const params = new URLSearchParams({
-      pa: upiId,
-      pn: payee,
-      am: String(amount),
-      cu: "INR",
-      tn: "Little Loop Studio Order",
-    }).toString();
+    const query = buildUpiQuery(upiId, payee, amount, true);
 
     const schemeMap = {
-      phonepe: `phonepe://pay?${params}`,
-      gpay: `tez://upi/pay?${params}`,
-      paytm: `paytmmp://pay?${params}`,
-      supermoney: `upi://pay?${params}`,
-      other: `upi://pay?${params}`,
+      phonepe: `phonepe://pay?${query}`,
+      gpay: `tez://upi/pay?${query}`,
+      paytm: `paytmmp://pay?${query}`,
+      supermoney: `upi://pay?${query}`,
+      other: `upi://pay?${query}`,
     };
     const targetUri = schemeMap[app] || schemeMap.other;
     res.writeHead(302, {
@@ -896,8 +896,15 @@ async function handleApi(req, res, pathname, url) {
   if (method === "PATCH" && pathname.startsWith("/api/owner/orders/")) {
     requireOwner(req);
     const id = decodeURIComponent(pathname.slice("/api/owner/orders/".length));
-    const { status, paymentStatus, refundStatus, cancellationReason, shippingCourier, trackingInfo } =
-      await readJsonBody(req);
+    const {
+      status,
+      paymentStatus,
+      refundStatus,
+      cancellationReason,
+      shippingFee,
+      shippingCourier,
+      trackingInfo,
+    } = await readJsonBody(req);
     if (status !== undefined && !ORDER_STATUSES.includes(status)) {
       throw new HttpError(400, "Invalid order status.");
     }
@@ -907,6 +914,9 @@ async function handleApi(req, res, pathname, url) {
     if (refundStatus !== undefined && !REFUND_STATUSES.includes(refundStatus)) {
       throw new HttpError(400, "Invalid refund status.");
     }
+    if (shippingFee !== undefined && parsePrice(shippingFee) === null) {
+      throw new HttpError(400, "Shipping charge must be a non-negative INR number.");
+    }
 
     const updated = await updateDb((db) => {
       const order = db.orders.find((o) => o.id === id);
@@ -915,6 +925,13 @@ async function handleApi(req, res, pathname, url) {
       if (paymentStatus !== undefined) order.paymentStatus = paymentStatus;
       if (refundStatus !== undefined) order.refundStatus = refundStatus;
       if (cancellationReason !== undefined) order.cancellationReason = String(cancellationReason).trim();
+      if (shippingFee !== undefined) {
+        const parsedFee = parsePrice(shippingFee);
+        const subtotal = order.itemsSubtotal ?? order.items.reduce((s, i) => s + (i.subtotal || 0), 0);
+        order.itemsSubtotal = subtotal;
+        order.shippingFee = parsedFee;
+        order.totalAmount = subtotal + parsedFee;
+      }
       if (shippingCourier !== undefined) order.shippingCourier = String(shippingCourier).trim();
       if (trackingInfo !== undefined) order.trackingInfo = String(trackingInfo).trim();
       order.updatedAt = new Date().toISOString();

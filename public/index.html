@@ -463,6 +463,9 @@
                 <button type="button" class="owner-tab" data-owner-tab="orders">
                   Orders <span class="tab-pill" id="ordersTabBadge">0</span>
                 </button>
+                <button type="button" class="owner-tab" data-owner-tab="shipping">
+                  Shipping
+                </button>
                 <button type="button" class="owner-tab" data-owner-tab="customizations">
                   Customizations <span class="tab-pill" id="customTabBadge">0</span>
                 </button>
@@ -576,7 +579,37 @@
                 <div class="inbox-list" id="ownerOrdersList"></div>
               </div>
 
-              <!-- Panel 4: Customizations Inbox -->
+              <!-- Panel 4: Shipping Charges -->
+              <div class="owner-panel" id="panel-shipping" hidden>
+                <form class="lavender-form-card" id="ownerShippingForm">
+                  <h3>Shipping Charges &amp; Delivery Note</h3>
+                  <p class="section-note" style="margin-bottom:16px;">
+                    Set your storewide shipping fee in INR (₹). Customers automatically see this in their Bag &amp; Checkout total. You can also adjust shipping per order inside the <em>Orders</em> tab.
+                  </p>
+                  <div class="form-row">
+                    <label class="field">
+                      <span>Shipping Charge (INR ₹) *</span>
+                      <input type="number" name="shippingFee" id="shippingTabFee" min="0" step="1" required placeholder="e.g. 60 (or 0 for Free)" />
+                    </label>
+                    <label class="field">
+                      <span>Free Shipping Above (INR ₹, 0 = always apply fee)</span>
+                      <input type="number" name="freeShippingAbove" id="shippingTabFreeAbove" min="0" step="1" required placeholder="e.g. 999 (or 0)" />
+                    </label>
+                  </div>
+                  <label class="field">
+                    <span>Shipping Banner Note (shown at top of website)</span>
+                    <input type="text" name="shippingNote" id="shippingTabNote" placeholder="e.g. Pan-India shipping available • Dispatched in 3–5 days" />
+                  </label>
+                  <div class="care-item" style="margin-bottom:14px;">
+                    <strong>Live Customer Preview</strong>
+                    <span id="shippingLivePreview">Free shipping on all orders</span>
+                  </div>
+                  <button type="submit" class="btn btn-primary">Save Shipping Charges</button>
+                  <div class="form-feedback" id="shippingFeedback" hidden></div>
+                </form>
+              </div>
+
+              <!-- Panel 5: Customizations Inbox -->
               <div class="owner-panel" id="panel-customizations" hidden>
                 <div class="inbox-list" id="ownerCustomizationsList"></div>
               </div>
@@ -887,6 +920,9 @@
                   <img id="checkoutUpiQrImg" src="" alt="Scan to pay via UPI" />
                 </div>
                 <span class="upi-scan-caption" id="upiSelectedAppNote">Scan with any UPI app or tap an option above</span>
+                <button type="button" class="btn btn-ghost btn-sm" id="toggleStaticQrBtn">
+                  QR failed from gallery? Use amount-free QR
+                </button>
               </div>
               <label class="field" style="margin-bottom:0;">
                 <span>UPI Transaction / UTR ID (after paying)</span>

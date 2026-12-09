@@ -32,6 +32,8 @@ const state = {
   bag: loadBag(),
   activeProductId: null,
   selectedPaymentApp: "",
+  useStaticQr: false,
+  lastCheckoutTotal: 0,
   owner: {
     authenticated: false,
     activeTab: "upload",
@@ -149,10 +151,17 @@ function applySettingsToDom() {
 
 function renderCheckoutUpi(totalAmount) {
   const amt = Math.max(0, Math.round(Number(totalAmount) || 0));
+  state.lastCheckoutTotal = amt;
   document.getElementById("upiPayAmountLabel").textContent = formatINR(amt);
   const qrImg = document.getElementById("checkoutUpiQrImg");
   if (qrImg) {
-    qrImg.src = `/api/upi-qr?amount=${encodeURIComponent(amt)}`;
+    qrImg.src = `/api/upi-qr?amount=${encodeURIComponent(amt)}${state.useStaticQr ? "&static=1" : ""}`;
+  }
+  const toggleBtn = document.getElementById("toggleStaticQrBtn");
+  if (toggleBtn) {
+    toggleBtn.textContent = state.useStaticQr
+      ? "Switch back to auto-amount QR"
+      : "QR failed from gallery? Use amount-free QR";
   }
   document.querySelectorAll("[data-upi-app]").forEach((btn) => {
     const app = btn.dataset.upiApp;
@@ -659,7 +668,7 @@ function switchOwnerTab(tabName) {
   document.querySelectorAll(".owner-tab").forEach((btn) => {
     btn.classList.toggle("active", btn.dataset.ownerTab === tabName);
   });
-  ["upload", "catalog", "orders", "customizations", "complaints", "settings", "guide"].forEach((name) => {
+  ["upload", "catalog", "orders", "shipping", "customizations", "complaints", "settings", "guide"].forEach((name) => {
     document.getElementById(`panel-${name}`).hidden = name !== tabName;
   });
 }
@@ -808,19 +817,23 @@ function renderOwnerOrders() {
           </select>
         </div>
         <div class="inbox-actions-row">
+          <div class="inline-price-box" title="Edit order shipping fee">
+            <span>Ship ₹</span>
+            <input type="number" min="0" step="1" value="${Number(o.shippingFee || 0)}" data-order-shipping-input="${escapeHtml(o.id)}" style="width:60px;" aria-label="Shipping charge for ${escapeHtml(o.id)}" />
+          </div>
           <input
             type="text"
             placeholder="Courier (e.g. India Post / DTDC)"
             value="${escapeHtml(o.shippingCourier || "")}"
             data-courier-input="${escapeHtml(o.id)}"
-            style="min-width:170px;flex:1;"
+            style="min-width:150px;flex:1;"
           />
           <input
             type="text"
             placeholder="Tracking ID / Dispatch note..."
             value="${escapeHtml(o.trackingInfo || "")}"
             data-tracking-input="${escapeHtml(o.id)}"
-            style="min-width:190px;flex:1;"
+            style="min-width:170px;flex:1;"
           />
           <button type="button" class="btn btn-secondary btn-sm" data-save-tracking="${escapeHtml(o.id)}">
             Save Shipping
@@ -983,9 +996,27 @@ function populateSettingsForm() {
   document.getElementById("settingShippingFee").value = String(Number(s.shippingFee) || 0);
   document.getElementById("settingFreeShippingAbove").value = String(Number(s.freeShippingAbove) || 0);
   document.getElementById("settingShippingNote").value = s.shippingNote || "";
+  document.getElementById("shippingTabFee").value = String(Number(s.shippingFee) || 0);
+  document.getElementById("shippingTabFreeAbove").value = String(Number(s.freeShippingAbove) || 0);
+  document.getElementById("shippingTabNote").value = s.shippingNote || "";
+  updateShippingPreviewText();
   document.getElementById("settingCancellationPolicy").value = s.cancellationPolicy || "";
   document.getElementById("settingRefundPolicy").value = s.refundPolicy || "";
   document.getElementById("settingNewPin").value = "";
+}
+
+function updateShippingPreviewText() {
+  const fee = Math.max(0, Math.round(Number(document.getElementById("shippingTabFee")?.value) || 0));
+  const freeAbove = Math.max(0, Math.round(Number(document.getElementById("shippingTabFreeAbove")?.value) || 0));
+  const el = document.getElementById("shippingLivePreview");
+  if (!el) return;
+  if (fee === 0) {
+    el.textContent = "Free shipping on all orders (₹0).";
+  } else if (freeAbove > 0) {
+    el.textContent = `Customers pay ${formatINR(fee)} shipping (Free on orders ${formatINR(freeAbove)} & above).`;
+  } else {
+    el.textContent = `Customers pay ${formatINR(fee)} shipping on every order.`;
+  }
 }
 
 function renderEditExistingImages() {
@@ -1139,6 +1170,14 @@ function bindEvents() {
     document.getElementById("orderSuccessCard").hidden = true;
     closeBagDrawer();
     updateBagUI();
+  });
+
+  document.getElementById("toggleStaticQrBtn").addEventListener("click", () => {
+    state.useStaticQr = !state.useStaticQr;
+    renderCheckoutUpi(state.lastCheckoutTotal);
+    document.getElementById("upiSelectedAppNote").textContent = state.useStaticQr
+      ? `Amount-free QR active — enter ${formatINR(state.lastCheckoutTotal)} in your UPI app`
+      : "Scan with any UPI app or tap an option above";
   });
 
   document.getElementById("upiAppGrid").addEventListener("click", (e) => {
@@ -1534,28 +1573,6 @@ function bindEvents() {
     }
   });
 
-  document.getElementById("ownerOrdersList").addEventListener("click", async (e) => {
-    const saveBtn = e.target.closest("[data-save-tracking]");
-    if (!saveBtn) return;
-    const id = saveBtn.dataset.saveTracking;
-    const courierInput = document.querySelector(`[data-courier-input="${CSS.escape(id)}"]`);
-    const trackingInput = document.querySelector(`[data-tracking-input="${CSS.escape(id)}"]`);
-    try {
-      await apiFetch(`/api/owner/orders/${encodeURIComponent(id)}`, {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          shippingCourier: courierInput.value,
-          trackingInfo: trackingInput.value,
-        }),
-      });
-      await loadOwnerDashboard();
-      showToast(`Shipping details saved for ${id}`);
-    } catch (err) {
-      showToast(err.message);
-    }
-  });
-
   // Edit product modal
   document.getElementById("closeEditProductModal").addEventListener("click", () => {
     document.getElementById("editProductModal").hidden = true;
@@ -1665,6 +1682,7 @@ function bindEvents() {
     const saveBtn = e.target.closest("[data-save-tracking]");
     if (!saveBtn) return;
     const id = saveBtn.dataset.saveTracking;
+    const feeInput = document.querySelector(`[data-order-shipping-input="${CSS.escape(id)}"]`);
     const courierInput = document.querySelector(`[data-courier-input="${CSS.escape(id)}"]`);
     const trackingInput = document.querySelector(`[data-tracking-input="${CSS.escape(id)}"]`);
     try {
@@ -1672,6 +1690,7 @@ function bindEvents() {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
+          shippingFee: feeInput?.value ?? 0,
           shippingCourier: courierInput.value,
           trackingInfo: trackingInput.value,
         }),
@@ -1680,6 +1699,30 @@ function bindEvents() {
       showToast(`Shipping details saved for ${id}`);
     } catch (err) {
       showToast(err.message);
+    }
+  });
+
+  // Dedicated Shipping Tab form
+  ["shippingTabFee", "shippingTabFreeAbove"].forEach((id) => {
+    document.getElementById(id).addEventListener("input", updateShippingPreviewText);
+  });
+
+  document.getElementById("ownerShippingForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const feedback = document.getElementById("shippingFeedback");
+    clearFeedback(feedback);
+    const fd = new FormData(e.currentTarget);
+    const payload = Object.fromEntries(fd.entries());
+    try {
+      await apiFetch("/api/owner/settings", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      await loadOwnerDashboard();
+      showFeedback(feedback, "Shipping charges updated live on your storefront!", "success");
+    } catch (err) {
+      showFeedback(feedback, err.message, "error");
     }
   });
 
