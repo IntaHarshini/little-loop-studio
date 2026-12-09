@@ -47,7 +47,7 @@
           <nav class="desktop-nav" aria-label="Primary navigation">
             <a href="#shop" class="nav-link" data-nav="store">Shop</a>
             <a href="#custom" class="nav-link" data-nav="store">Custom Orders</a>
-            <a href="#complaints" class="nav-link" data-nav="store">Complaints &amp; Care</a>
+            <a href="#complaints" class="nav-link" data-nav="store">Cancel &amp; Support</a>
             <a href="/phone-preview" class="nav-link">Phone View</a>
             <button type="button" class="nav-link nav-btn" id="openOwnerNavBtn">
               Owner Studio
@@ -83,7 +83,7 @@
         <div class="mobile-nav" id="mobileNav" hidden>
           <a href="#shop" class="mobile-nav-link" data-mobile-nav="store">Shop Creations</a>
           <a href="#custom" class="mobile-nav-link" data-mobile-nav="store">Custom Orders (Instagram)</a>
-          <a href="#complaints" class="mobile-nav-link" data-mobile-nav="store">Complaints &amp; Care</a>
+          <a href="#complaints" class="mobile-nav-link" data-mobile-nav="store">Cancel, Refund &amp; Complaints</a>
           <button type="button" class="mobile-nav-link mobile-owner-btn" id="openOwnerMobileBtn">
             Owner Studio (Upload &amp; Orders)
           </button>
@@ -463,6 +463,9 @@
                 <button type="button" class="owner-tab" data-owner-tab="orders">
                   Orders <span class="tab-pill" id="ordersTabBadge">0</span>
                 </button>
+                <button type="button" class="owner-tab" data-owner-tab="cancellations">
+                  Cancellations <span class="tab-pill" id="cancellationsTabBadge">0</span>
+                </button>
                 <button type="button" class="owner-tab" data-owner-tab="shipping">
                   Shipping
                 </button>
@@ -577,6 +580,11 @@
               <div class="owner-panel" id="panel-orders" hidden>
                 <div class="status-filter-row" id="orderStatusFilters"></div>
                 <div class="inbox-list" id="ownerOrdersList"></div>
+              </div>
+
+              <!-- Panel 3b: Cancellations & Refunds Inbox -->
+              <div class="owner-panel" id="panel-cancellations" hidden>
+                <div class="inbox-list" id="ownerCancellationsList"></div>
               </div>
 
               <!-- Panel 4: Shipping Charges -->

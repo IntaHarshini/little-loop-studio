@@ -647,16 +647,22 @@ function renderOwnerDashboard() {
     .filter((o) => o.status !== "Cancelled")
     .reduce((sum, o) => sum + (Number(o.totalAmount) || 0), 0);
 
+  const cancelledOrdersCount = orders.filter(
+    (o) => o.status === "Cancelled" || (o.refundStatus && !["None", "Not Applicable"].includes(o.refundStatus))
+  ).length;
+
   document.getElementById("statProducts").textContent = String(products.length);
   document.getElementById("statActiveOrders").textContent = String(activeOrders);
   document.getElementById("statOpenComplaints").textContent = String(openComplaints);
   document.getElementById("statRevenue").textContent = formatINR(totalRevenue);
   document.getElementById("ordersTabBadge").textContent = String(orders.length);
+  document.getElementById("cancellationsTabBadge").textContent = String(cancelledOrdersCount);
   document.getElementById("customTabBadge").textContent = String(customizations.length);
   document.getElementById("complaintsTabBadge").textContent = String(complaints.length);
 
   renderOwnerCatalog();
   renderOwnerOrders();
+  renderOwnerCancellations();
   renderOwnerCustomizations();
   renderOwnerComplaints();
   renderOwnerEmailLogs();
@@ -668,7 +674,7 @@ function switchOwnerTab(tabName) {
   document.querySelectorAll(".owner-tab").forEach((btn) => {
     btn.classList.toggle("active", btn.dataset.ownerTab === tabName);
   });
-  ["upload", "catalog", "orders", "shipping", "customizations", "complaints", "settings", "guide"].forEach((name) => {
+  ["upload", "catalog", "orders", "cancellations", "shipping", "customizations", "complaints", "settings", "guide"].forEach((name) => {
     document.getElementById(`panel-${name}`).hidden = name !== tabName;
   });
 }
@@ -838,11 +844,90 @@ function renderOwnerOrders() {
           <button type="button" class="btn btn-secondary btn-sm" data-save-tracking="${escapeHtml(o.id)}">
             Save Shipping
           </button>
+          ${
+            o.status !== "Cancelled"
+              ? `<button type="button" class="btn btn-danger-soft btn-sm" data-owner-cancel-order="${escapeHtml(o.id)}">Cancel Order</button>`
+              : ""
+          }
         </div>
       </article>
     `
     )
     .join("");
+}
+
+function renderOwnerCancellations() {
+  const list = document.getElementById("ownerCancellationsList");
+  const cancelledOrders = state.owner.orders.filter(
+    (o) => o.status === "Cancelled" || (o.refundStatus && !["None", "Not Applicable"].includes(o.refundStatus))
+  );
+  const cancelComplaints = state.owner.complaints.filter((c) =>
+    ["Order cancellation", "Refund request"].includes(c.issueType)
+  );
+
+  if (cancelledOrders.length === 0 && cancelComplaints.length === 0) {
+    list.innerHTML = `<div class="empty-state"><p>No cancelled orders or refund requests yet.</p></div>`;
+    return;
+  }
+
+  const orderCards = cancelledOrders
+    .map(
+      (o) => `
+      <article class="inbox-card">
+        <div class="inbox-card-head">
+          <div>
+            <strong>${escapeHtml(o.id)}</strong> • <span>${escapeHtml(o.customerName)}</span>
+            <div style="font-size:0.8rem;color:var(--plum-500);">${formatDate(o.updatedAt || o.createdAt)}</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <strong>${formatINR(o.totalAmount)}</strong>
+            <span class="status-badge">${escapeHtml(o.status)}</span>
+            <span class="status-badge ${o.refundStatus === "Refunded" ? "delivered" : "open"}">${escapeHtml(o.refundStatus || "None")}</span>
+          </div>
+        </div>
+        <div style="font-size:0.88rem;color:var(--plum-700);">
+          <div><strong>Phone:</strong> ${escapeHtml(o.phone)} ${o.instagramHandle ? `• <strong>IG:</strong> @${escapeHtml(o.instagramHandle)}` : ""}</div>
+          <div><strong>Payment:</strong> ${escapeHtml(o.paymentStatus || "Pending Verification")}${o.upiRef ? ` • UTR: <code>${escapeHtml(o.upiRef)}</code>` : ""}</div>
+          ${o.cancellationReason ? `<div><strong>Reason:</strong> ${escapeHtml(o.cancellationReason)}</div>` : ""}
+        </div>
+        <div class="inbox-actions-row">
+          <label style="font-size:0.84rem;font-weight:600;">Refund Status:</label>
+          <select data-cancel-refund-status="${escapeHtml(o.id)}">
+            ${REFUND_STATUSES.map(
+              (rst) => `<option value="${escapeHtml(rst)}" ${(o.refundStatus || "None") === rst ? "selected" : ""}>${escapeHtml(rst)}</option>`
+            ).join("")}
+          </select>
+          ${
+            o.refundStatus !== "Refunded"
+              ? `<button type="button" class="btn btn-secondary btn-sm" data-mark-refunded="${escapeHtml(o.id)}">Mark Refunded</button>`
+              : ""
+          }
+        </div>
+      </article>
+    `
+    )
+    .join("");
+
+  const complaintCards = cancelComplaints
+    .map(
+      (c) => `
+      <article class="inbox-card">
+        <div class="inbox-card-head">
+          <div>
+            <strong>${escapeHtml(c.id)}</strong> • <span>${escapeHtml(c.customerName)}</span>
+            <span class="pill-badge" style="margin-left:6px;">${escapeHtml(c.issueType)}</span>
+            ${c.orderId ? `<span class="pill-badge" style="margin-left:6px;">Order ${escapeHtml(c.orderId)}</span>` : ""}
+          </div>
+          <span class="status-badge ${escapeHtml(c.status.toLowerCase())}">${escapeHtml(c.status)}</span>
+        </div>
+        <div style="font-size:0.88rem;color:var(--plum-700);margin-bottom:6px;"><strong>Contact:</strong> ${escapeHtml(c.contact)}</div>
+        <p style="margin:0;padding:10px 12px;border-radius:10px;background:var(--lavender-25);font-size:0.9rem;">${escapeHtml(c.message)}</p>
+      </article>
+    `
+    )
+    .join("");
+
+  list.innerHTML = orderCards + complaintCards;
 }
 
 function renderOwnerCustomizations() {
@@ -1679,6 +1764,31 @@ function bindEvents() {
   });
 
   document.getElementById("ownerOrdersList").addEventListener("click", async (e) => {
+    const cancelBtn = e.target.closest("[data-owner-cancel-order]");
+    if (cancelBtn) {
+      const id = cancelBtn.dataset.ownerCancelOrder;
+      const reason = prompt(`Cancel order ${id}? Enter a reason (optional):`, "Cancelled by studio");
+      if (reason === null) return;
+      const order = state.owner.orders.find((o) => o.id === id);
+      const needsRefund = Boolean(order?.upiRef || order?.paymentStatus === "Paid & Verified" || order?.paymentStatus === "UTR Submitted");
+      try {
+        await apiFetch(`/api/owner/orders/${encodeURIComponent(id)}`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            status: "Cancelled",
+            cancellationReason: reason.trim() || "Cancelled by studio",
+            refundStatus: needsRefund ? "Refund Requested" : "None",
+          }),
+        });
+        await loadOwnerDashboard();
+        showToast(`Order ${id} cancelled`);
+      } catch (err) {
+        showToast(err.message);
+      }
+      return;
+    }
+
     const saveBtn = e.target.closest("[data-save-tracking]");
     if (!saveBtn) return;
     const id = saveBtn.dataset.saveTracking;
@@ -1697,6 +1807,41 @@ function bindEvents() {
       });
       await loadOwnerDashboard();
       showToast(`Shipping details saved for ${id}`);
+    } catch (err) {
+      showToast(err.message);
+    }
+  });
+
+  // Cancellations tab actions
+  document.getElementById("ownerCancellationsList").addEventListener("change", async (e) => {
+    const sel = e.target.closest("[data-cancel-refund-status]");
+    if (!sel) return;
+    const id = sel.dataset.cancelRefundStatus;
+    try {
+      await apiFetch(`/api/owner/orders/${encodeURIComponent(id)}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ refundStatus: sel.value }),
+      });
+      await loadOwnerDashboard();
+      showToast(`Refund status for ${id}: ${sel.value}`);
+    } catch (err) {
+      showToast(err.message);
+    }
+  });
+
+  document.getElementById("ownerCancellationsList").addEventListener("click", async (e) => {
+    const btn = e.target.closest("[data-mark-refunded]");
+    if (!btn) return;
+    const id = btn.dataset.markRefunded;
+    try {
+      await apiFetch(`/api/owner/orders/${encodeURIComponent(id)}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ refundStatus: "Refunded", paymentStatus: "Refunded" }),
+      });
+      await loadOwnerDashboard();
+      showToast(`Order ${id} marked Refunded`);
     } catch (err) {
       showToast(err.message);
     }
