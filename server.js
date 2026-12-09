@@ -354,22 +354,26 @@ async function handleApi(req, res, pathname, url) {
     return sendJson(res, 200, { ok: true });
   }
 
-  const buildUpiQuery = (upiId, payee, amount, includeAmount = true) => {
+  const buildUpiQuery = (upiId, payee, amount, includeAmount = false) => {
     const cleanPa = String(upiId).trim();
     const cleanPn = encodeURIComponent(String(payee || "Little Loop Studio").trim());
     const parts = [`pa=${cleanPa}`, `pn=${cleanPn}`];
     if (includeAmount && amount > 0) {
       parts.push(`am=${amount.toFixed(2)}`);
     }
-    parts.push("cu=INR", "tn=LittleLoopStudio");
+    parts.push("cu=INR");
     return parts.join("&");
   };
 
   if (method === "GET" && pathname === "/api/upi-qr") {
+    const db = await readDb();
+    if (db.settings.customQrUrl && db.settings.customQrUrl.startsWith("/uploads/")) {
+      const ok = await serveFile(res, UPLOADS_DIR, path.basename(db.settings.customQrUrl));
+      if (ok) return;
+    }
     if (!qrFactory) {
       throw new HttpError(500, "QR generator unavailable.");
     }
-    const db = await readDb();
     const upiId = (db.settings.upiId || "").trim();
     if (!upiId) {
       throw new HttpError(400, "UPI ID is not configured.");
@@ -377,8 +381,8 @@ async function handleApi(req, res, pathname, url) {
     const payee = (db.settings.upiPayeeName || db.settings.studioName || "Little Loop Studio").trim();
     const rawAmount = Number(url.searchParams.get("amount") || 0);
     const amount = Number.isFinite(rawAmount) && rawAmount > 0 ? Math.round(rawAmount) : 0;
-    const isStatic = url.searchParams.get("static") === "1";
-    const query = buildUpiQuery(upiId, payee, amount, !isStatic);
+    const includeAmount = url.searchParams.get("dynamic") === "1";
+    const query = buildUpiQuery(upiId, payee, amount, includeAmount);
     const qr = qrFactory(0, "M");
     qr.addData(`upi://pay?${query}`);
     qr.make();
@@ -993,6 +997,43 @@ async function handleApi(req, res, pathname, url) {
       return sendJson(res, 200, { ok: true, log });
     }
     throw new HttpError(400, log.detail || "Could not send test email.");
+  }
+
+  if (method === "POST" && pathname === "/api/owner/qr-image") {
+    requireOwner(req);
+    const { savedImageUrls } = await readProductPayload(req);
+    if (!savedImageUrls.length) {
+      throw new HttpError(400, "Please upload a QR scanner image (JPG, PNG, or WebP).");
+    }
+    const newQrUrl = savedImageUrls[0];
+    let oldQrFile = null;
+    const settings = await updateDb((db) => {
+      if (db.settings.customQrUrl && db.settings.customQrUrl.startsWith("/uploads/")) {
+        oldQrFile = path.basename(db.settings.customQrUrl);
+      }
+      db.settings.customQrUrl = newQrUrl;
+      return sanitizeOwnerSettings(db.settings);
+    });
+    if (oldQrFile && oldQrFile !== path.basename(newQrUrl)) {
+      await fs.unlink(path.join(UPLOADS_DIR, oldQrFile)).catch(() => {});
+    }
+    return sendJson(res, 200, { settings });
+  }
+
+  if (method === "DELETE" && pathname === "/api/owner/qr-image") {
+    requireOwner(req);
+    let oldQrFile = null;
+    const settings = await updateDb((db) => {
+      if (db.settings.customQrUrl && db.settings.customQrUrl.startsWith("/uploads/")) {
+        oldQrFile = path.basename(db.settings.customQrUrl);
+      }
+      db.settings.customQrUrl = "";
+      return sanitizeOwnerSettings(db.settings);
+    });
+    if (oldQrFile) {
+      await fs.unlink(path.join(UPLOADS_DIR, oldQrFile)).catch(() => {});
+    }
+    return sendJson(res, 200, { settings });
   }
 
   if (method === "PATCH" && pathname === "/api/owner/settings") {

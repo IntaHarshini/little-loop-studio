@@ -153,20 +153,15 @@ function renderCheckoutUpi(totalAmount) {
   const amt = Math.max(0, Math.round(Number(totalAmount) || 0));
   state.lastCheckoutTotal = amt;
   document.getElementById("upiPayAmountLabel").textContent = formatINR(amt);
+  const qrSrc = `/api/upi-qr?t=${Date.now()}`;
   const qrImg = document.getElementById("checkoutUpiQrImg");
   if (qrImg) {
-    qrImg.src = `/api/upi-qr?amount=${encodeURIComponent(amt)}${state.useStaticQr ? "&static=1" : ""}`;
+    qrImg.src = qrSrc;
   }
-  const toggleBtn = document.getElementById("toggleStaticQrBtn");
-  if (toggleBtn) {
-    toggleBtn.textContent = state.useStaticQr
-      ? "Switch back to auto-amount QR"
-      : "QR failed from gallery? Use amount-free QR";
+  const saveBtn = document.getElementById("saveQrBtn");
+  if (saveBtn) {
+    saveBtn.href = qrSrc;
   }
-  document.querySelectorAll("[data-upi-app]").forEach((btn) => {
-    const app = btn.dataset.upiApp;
-    btn.href = `/api/upi-redirect?app=${encodeURIComponent(app)}&amount=${encodeURIComponent(amt)}`;
-  });
 }
 
 function renderCategories() {
@@ -1088,6 +1083,13 @@ function populateSettingsForm() {
   document.getElementById("settingCancellationPolicy").value = s.cancellationPolicy || "";
   document.getElementById("settingRefundPolicy").value = s.refundPolicy || "";
   document.getElementById("settingNewPin").value = "";
+
+  const hasCustomQr = Boolean(s.customQrUrl);
+  document.getElementById("ownerQrPreviewImg").src = `/api/upi-qr?t=${Date.now()}`;
+  document.getElementById("ownerQrStatus").textContent = hasCustomQr
+    ? "Official uploaded QR image active"
+    : "Auto-generated static UPI QR (upload your PhonePe/GPay QR below)";
+  document.getElementById("removeQrBtn").hidden = !hasCustomQr;
 }
 
 function updateShippingPreviewText() {
@@ -1257,14 +1259,6 @@ function bindEvents() {
     updateBagUI();
   });
 
-  document.getElementById("toggleStaticQrBtn").addEventListener("click", () => {
-    state.useStaticQr = !state.useStaticQr;
-    renderCheckoutUpi(state.lastCheckoutTotal);
-    document.getElementById("upiSelectedAppNote").textContent = state.useStaticQr
-      ? `Amount-free QR active — enter ${formatINR(state.lastCheckoutTotal)} in your UPI app`
-      : "Scan with any UPI app or tap an option above";
-  });
-
   document.getElementById("upiAppGrid").addEventListener("click", (e) => {
     const btn = e.target.closest("[data-upi-app]");
     if (!btn) return;
@@ -1272,7 +1266,7 @@ function bindEvents() {
     document.querySelectorAll("[data-upi-app]").forEach((el) => el.classList.remove("active"));
     btn.classList.add("active");
     document.getElementById("upiSelectedAppNote").textContent =
-      `Selected ${state.selectedPaymentApp} — complete payment in app (or scan QR), then enter UTR below`;
+      `Selected ${state.selectedPaymentApp} — scan QR (or save to gallery) to pay ${formatINR(state.lastCheckoutTotal)}, then enter UTR below`;
   });
 
   // Checkout submit
@@ -1953,6 +1947,40 @@ function bindEvents() {
     } finally {
       btn.disabled = false;
       btn.textContent = "Send Test Email";
+    }
+  });
+
+  document.getElementById("ownerQrForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const form = e.currentTarget;
+    const feedback = document.getElementById("ownerQrFeedback");
+    const btn = document.getElementById("uploadQrBtn");
+    clearFeedback(feedback);
+    const fd = new FormData(form);
+    btn.disabled = true;
+    btn.textContent = "Uploading...";
+    try {
+      await apiFetch("/api/owner/qr-image", { method: "POST", body: fd });
+      form.reset();
+      await loadOwnerDashboard();
+      showFeedback(feedback, "Official UPI QR updated on checkout!", "success");
+    } catch (err) {
+      showFeedback(feedback, err.message, "error");
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "Upload Official QR";
+    }
+  });
+
+  document.getElementById("removeQrBtn").addEventListener("click", async () => {
+    const feedback = document.getElementById("ownerQrFeedback");
+    clearFeedback(feedback);
+    try {
+      await apiFetch("/api/owner/qr-image", { method: "DELETE" });
+      await loadOwnerDashboard();
+      showFeedback(feedback, "Switched back to auto-generated static UPI QR.", "success");
+    } catch (err) {
+      showFeedback(feedback, err.message, "error");
     }
   });
 

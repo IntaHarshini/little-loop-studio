@@ -706,6 +706,29 @@
                   <div class="form-feedback" id="settingsFeedback" hidden></div>
                 </form>
 
+                <div class="lavender-form-card" style="margin-top:18px;" id="ownerQrCard">
+                  <h3>Official UPI QR Scanner Image (Recommended)</h3>
+                  <p class="section-note" style="margin-bottom:12px;">
+                    Upload the official QR code downloaded from your <strong>PhonePe Business</strong>, <strong>PhonePe</strong>, or <strong>Google Pay</strong> app. Using your official QR avoids bank/app security declines on mobile scans.
+                  </p>
+                  <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;">
+                    <div class="upi-qr-box">
+                      <img id="ownerQrPreviewImg" src="/api/upi-qr" alt="Active UPI QR preview" style="width:130px;height:130px;object-fit:contain;" />
+                    </div>
+                    <form id="ownerQrForm" style="flex:1;min-width:220px;display:grid;gap:10px;">
+                      <div style="font-size:0.84rem;color:var(--plum-700);">
+                        <strong>Active QR:</strong> <span id="ownerQrStatus">Auto-generated static UPI QR</span>
+                      </div>
+                      <input type="file" id="ownerQrInput" name="image" accept="image/jpeg,image/png,image/webp,image/gif" required />
+                      <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                        <button type="submit" class="btn btn-primary btn-sm" id="uploadQrBtn">Upload Official QR</button>
+                        <button type="button" class="btn btn-ghost btn-sm" id="removeQrBtn" hidden>Remove Custom QR</button>
+                      </div>
+                      <div class="form-feedback" id="ownerQrFeedback" hidden></div>
+                    </form>
+                  </div>
+                </div>
+
                 <div class="lavender-form-card" style="margin-top:18px;">
                   <h3>Email Notification Log</h3>
                   <p class="section-note" style="margin-bottom:12px;">
@@ -900,37 +923,37 @@
 
             <div class="upi-payment-box" id="upiPaymentBox">
               <div class="upi-box-header">
-                <strong>Pay via UPI</strong>
-                <span class="pill-badge">Instant to Studio Scanner</span>
+                <strong>Scan &amp; Pay via UPI</strong>
+                <span class="pill-badge">PhonePe / GPay / super.money</span>
               </div>
               <p class="upi-hint">
-                Tap your UPI app below to pay <strong id="upiPayAmountLabel">₹0</strong> directly, or scan the QR code from any UPI app:
+                Select your UPI app, scan the QR below (or tap <strong>Save QR to Gallery</strong> and scan inside your app) to pay <strong id="upiPayAmountLabel">₹0</strong>:
               </p>
               <div class="upi-app-grid" id="upiAppGrid">
-                <a class="upi-app-btn" data-upi-app="phonepe" data-app-label="PhonePe" href="/api/upi-redirect?app=phonepe&amount=0">
+                <button type="button" class="upi-app-btn" data-upi-app="phonepe" data-app-label="PhonePe">
                   PhonePe
-                </a>
-                <a class="upi-app-btn" data-upi-app="gpay" data-app-label="Google Pay" href="/api/upi-redirect?app=gpay&amount=0">
+                </button>
+                <button type="button" class="upi-app-btn" data-upi-app="gpay" data-app-label="Google Pay">
                   Google Pay
-                </a>
-                <a class="upi-app-btn" data-upi-app="supermoney" data-app-label="super.money" href="/api/upi-redirect?app=supermoney&amount=0">
+                </button>
+                <button type="button" class="upi-app-btn" data-upi-app="supermoney" data-app-label="super.money">
                   super.money
-                </a>
-                <a class="upi-app-btn" data-upi-app="paytm" data-app-label="Paytm" href="/api/upi-redirect?app=paytm&amount=0">
+                </button>
+                <button type="button" class="upi-app-btn" data-upi-app="paytm" data-app-label="Paytm">
                   Paytm
-                </a>
-                <a class="upi-app-btn upi-app-wide" data-upi-app="other" data-app-label="Other UPI App" href="/api/upi-redirect?app=other&amount=0">
+                </button>
+                <button type="button" class="upi-app-btn upi-app-wide" data-upi-app="other" data-app-label="Other UPI App">
                   Other UPI App (BHIM / Cred / Amazon Pay)
-                </a>
+                </button>
               </div>
               <div class="upi-qr-wrap">
                 <div id="checkoutUpiQr" class="upi-qr-box" aria-label="UPI Payment QR Code">
                   <img id="checkoutUpiQrImg" src="" alt="Scan to pay via UPI" />
                 </div>
-                <span class="upi-scan-caption" id="upiSelectedAppNote">Scan with any UPI app or tap an option above</span>
-                <button type="button" class="btn btn-ghost btn-sm" id="toggleStaticQrBtn">
-                  QR failed from gallery? Use amount-free QR
-                </button>
+                <span class="upi-scan-caption" id="upiSelectedAppNote">Scan with any UPI app, or save QR to pay from your phone gallery</span>
+                <a href="/api/upi-qr" download="little-loop-studio-upi-qr" class="btn btn-secondary btn-sm" id="saveQrBtn">
+                  Save QR to Gallery
+                </a>
               </div>
               <label class="field" style="margin-bottom:0;">
                 <span>UPI Transaction / UTR ID (after paying)</span>
